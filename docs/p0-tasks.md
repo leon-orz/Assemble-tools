@@ -12,17 +12,17 @@
 - 目录迁移 `apps/desktop`、`packages/contracts`、`resources`、`scripts`；删除 `7za.exe`、旧 `archive.ts/task.ts`。
 - 统一任务/错误模型：纯 DTO、`structuredClone` 单测、取消/终态/清理。
 - 看图：Blob URL 显示、fit/100%、以光标为中心缩放、旋转、翻页、拖拽、Blob 释放。
-- 归档：7-Zip 26.06 完整版；7z/ZIP/TAR/TAR.GZ 创建；7z/ZIP/TAR/TAR.GZ 解压实测；密码/错误密码/取消实测。
+- 归档：7-Zip 26.06 完整版；7z/ZIP/TAR/TAR.GZ 创建；7z/ZIP/TAR/TAR.GZ/ISO/ZST 解压实测；密码/错误密码/取消实测；422 字符长路径解压实测。
 - 解压/压缩 UI：await taskId、事件订阅/清理、进度/取消/错误、目标目录/保存对话框、多文件/文件夹/拖拽。
 - 便携 ZIP：`release/AssembleTools-0.1.0-win-x64.zip` 解压后可运行；数据目录 `data/user-data`。
 - `pnpm check`、`pnpm test`、`pnpm build`、`pnpm package` 通过；dev/packaged/portable 三种形态做了 CDP E2E。
 
 待补：
 
-- RAR/ISO/ZSTD 的真实小样本解压回归（当前只验证了 7-Zip 格式列表）。
-- 干净 Windows VM（无 Node/7-Zip）的正式验收记录。
-- `archive:list` 预览、ZIP 密码回归、长路径/只读目录测试。
-- 代码签名、图标、安装包（不在 P0 必做）。
+- RAR/RAR5 的真实小样本解压回归（当前只验证了 7-Zip 格式列表；ISO/ZST 已用真实样本通过）。
+- 干净 Windows VM（无 Node/7-Zip）的正式验收记录（本机已做“无系统 7z + 解压 ZIP 启动”的近似验证）。
+- `archive:list` 预览、只读目录/权限不足测试。
+- 图标、代码签名、安装包（不在 P0 必做）。
 
 ---
 
