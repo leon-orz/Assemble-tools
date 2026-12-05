@@ -17,3 +17,4 @@
 | I-11 | 关闭应用时 7z 可能继续写目标文件 | `before-quit` 只清 sink，没有取消任务 | 退出前 `cancelAllTasks` 并最多等待 3s，再 `app.exit` | CDP `Browser.close` 压缩中退出，检查无 7z/无半截文件 |
 | I-12 | 打开空文件夹后旧图片 Blob URL 未释放 | 空文件夹分支直接清 `imageUrl`，没 `revokeObjectURL` | 统一走 `clearViewer()` | 手工/后续 E2E |
 | I-13 | 压缩取消/退出可能破坏已存在的目标压缩包 | 7z 直接写目标文件 | 先写同目录临时文件，成功后 rename；失败/取消清理临时 | CDP 取消/退出后目标 SHA-256 不变 |
+| I-14 | 只读目录解压只报“归档操作失败” | `mkdir` 的 EPERM 落入通用错误分支 | 映射 `ARCHIVE_DEST_UNAVAILABLE` / `ARCHIVE_PERMISSION_DENIED` | ACL 只读目录提取，错误码正确、无残留 |

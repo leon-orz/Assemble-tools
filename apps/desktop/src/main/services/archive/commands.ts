@@ -158,7 +158,15 @@ export function extractArchive(request: ExtractRequest): string {
   const title = `解压 ${path.basename(archivePath)}`
 
   return runArchiveTask('archive.extract', title, async (ctx) => {
-    await mkdir(destDir, { recursive: true })
+    try {
+      await mkdir(destDir, { recursive: true })
+    } catch (error) {
+      throw new ArchiveProcessError(
+        'ARCHIVE_DEST_UNAVAILABLE',
+        '无法创建或写入目标目录',
+        error instanceof Error ? error.message : String(error)
+      )
+    }
     ctx.setMessage('读取压缩包…')
 
     if (isCompoundTar(format)) {
@@ -276,7 +284,15 @@ export function compressFiles(request: CompressRequest): string {
   }
 
   return runArchiveTask('archive.compress', title, async (ctx) => {
-    await mkdir(path.dirname(targetPath), { recursive: true })
+    try {
+      await mkdir(path.dirname(targetPath), { recursive: true })
+    } catch (error) {
+      throw new ArchiveProcessError(
+        'ARCHIVE_DEST_UNAVAILABLE',
+        '无法创建或写入输出目录',
+        error instanceof Error ? error.message : String(error)
+      )
+    }
 
     try {
       if (format === 'tar.gz') {
@@ -325,7 +341,11 @@ export function compressFiles(request: CompressRequest): string {
       await replaceFile(tempTarget, targetPath)
     } catch (error) {
       await rm(tempTarget, { force: true }).catch(() => undefined)
-      throw error
+      throw new ArchiveProcessError(
+        'ARCHIVE_DEST_UNAVAILABLE',
+        '无法写入输出文件',
+        error instanceof Error ? error.message : String(error)
+      )
     }
     const info = await stat(targetPath)
     return { outputPath: targetPath, bytes: info.size }

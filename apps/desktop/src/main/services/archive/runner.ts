@@ -54,6 +54,17 @@ function trimDetail(text: string): string {
 export function classifyFailure(code: number, detail: string): ArchiveProcessError {
   const lower = detail.toLowerCase()
   if (
+    lower.includes('access is denied') ||
+    lower.includes('permission denied') ||
+    lower.includes('operation not permitted')
+  ) {
+    return new ArchiveProcessError(
+      'ARCHIVE_PERMISSION_DENIED',
+      '没有权限访问目标位置',
+      trimDetail(detail)
+    )
+  }
+  if (
     lower.includes('wrong password') ||
     lower.includes('encrypted archive') ||
     lower.includes('headers error')
