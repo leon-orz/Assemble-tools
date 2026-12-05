@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import type { TaskEvent } from '@assemble-tools/contracts'
 import {
+  cancelAllTasks,
   cancelTask,
   clearAllTasks,
   createTask,
   finishTask,
   getTask,
+  hasActiveTasks,
   listTasks,
   setTaskSink,
   updateTask
@@ -70,5 +72,17 @@ describe('task manager', () => {
     const listed = listTasks()
     expect(listed[0].taskId).toBe(second)
     expect(listed[1].taskId).toBe(first)
+  })
+
+  it('cancels all active tasks on shutdown', () => {
+    const first = createTask('archive.extract', 'first')
+    const second = createTask('archive.compress', 'second')
+    expect(hasActiveTasks()).toBe(true)
+    cancelAllTasks()
+    expect(getTask(first)?.status).toBe('canceling')
+    expect(getTask(second)?.status).toBe('canceling')
+    finishTask(first, 'canceled')
+    finishTask(second, 'canceled')
+    expect(hasActiveTasks()).toBe(false)
   })
 })

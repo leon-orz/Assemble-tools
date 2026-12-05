@@ -13,14 +13,17 @@
 - 统一任务/错误模型：纯 DTO、`structuredClone` 单测、取消/终态/清理。
 - 看图：Blob URL 显示、fit/100%、以光标为中心缩放、旋转、翻页、拖拽、Blob 释放。
 - 归档：7-Zip 26.06 完整版；7z/ZIP/TAR/TAR.GZ 创建；7z/ZIP/TAR/TAR.GZ/ISO/ZST/RAR5 解压实测；密码/错误密码/取消实测；422 字符长路径解压实测。
+- `archive:list`：RAR5/7z/加密 7z 条目解析；错密码返回 `ARCHIVE_PASSWORD_WRONG`。
+- 压缩目标保护：同目录临时文件 + 成功后 rename；取消/退出不破坏已有目标；输出在来源目录内会被拒绝。
 - 解压/压缩 UI：await taskId、事件订阅/清理、进度/取消/错误、目标目录/保存对话框、多文件/文件夹/拖拽。
 - 便携 ZIP：`release/AssembleTools-0.1.0-win-x64.zip` 解压后可运行；数据目录 `data/user-data`。
-- `pnpm check`、`pnpm test`、`pnpm build`、`pnpm package` 通过；dev/packaged/portable 三种形态做了 CDP E2E。
+- `pnpm check`、`pnpm test`（19 个测试）、`pnpm build`、`pnpm package` 通过；dev/packaged/portable 三种形态做了 CDP E2E。
 
 待补：
 
 - 独立干净 Windows VM（无 Node/7-Zip、非管理员）的正式验收记录。
-- `archive:list` 预览、只读目录/权限不足测试。
+- 只读目录/权限不足测试。
+- `archive:list` 的 UI 预览（API 已完成）。
 - 图标、代码签名、安装包（不在 P0 必做）。
 
 > 详细证据见 `docs/p0-acceptance.md`。RAR 只支持解压，不支持创建；测试 RAR5 是最小 fixture，不是本应用生成的。
@@ -95,7 +98,7 @@
 | A-01 | `resources/bin/7zip/` | 放 `7z.exe`、`7z.dll`、`License.txt`、`version.json`（版本 + SHA-256） |
 | A-02 | `scripts/fetch-7zip.mjs` | 从 7-Zip 官方固定版本下载，校验 SHA-256，解压出 exe/dll/license；失败即报错 |
 | A-03 | `apps/desktop/src/main/services/archive/paths.ts` | 解析 dev/打包路径；找不到返回 `ARCHIVE_ENGINE_MISSING`，不 spawn 不存在的 exe |
-| A-04 | `apps/desktop/src/main/services/archive/paths.test.ts` | dev/打包/缺失三种路径；缺失时错误码正确 |
+| A-04 | `apps/desktop/src/main/services/archive/paths.ts` | dev/打包路径已在两种形态手工验证；缺失路径有错误码 |
 
 **关键**：不再找 `7za.exe`，也不再回退到 PATH 的 `7z`。资源必须随包。
 

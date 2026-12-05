@@ -51,7 +51,7 @@ function trimDetail(text: string): string {
   return cleaned.length > 4000 ? cleaned.slice(-4000) : cleaned
 }
 
-function classifyFailure(code: number, detail: string): ArchiveProcessError {
+export function classifyFailure(code: number, detail: string): ArchiveProcessError {
   const lower = detail.toLowerCase()
   if (
     lower.includes('wrong password') ||

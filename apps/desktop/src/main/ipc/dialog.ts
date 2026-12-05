@@ -55,7 +55,7 @@ export function registerDialogIpc(getWindow: WindowGetter): void {
     if (!win) return ''
     const result = await dialog.showOpenDialog(win, {
       title: '选择文件夹',
-      properties: ['openDirectory', 'createDirectory']
+      properties: ['openDirectory']
     })
     return result.canceled ? '' : result.filePaths[0] ?? ''
   })

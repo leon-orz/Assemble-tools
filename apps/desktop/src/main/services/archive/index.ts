@@ -3,7 +3,8 @@ export {
   runArchiveTask,
   type ArchiveTaskContext
 } from './runner'
-export { extractArchive, compressFiles, testArchive } from './commands'
+export { extractArchive, compressFiles, listArchive, testArchive } from './commands'
+export { parseArchiveList } from './list'
 export {
   archiveFormat,
   createFormatForExtension,

@@ -1,8 +1,16 @@
+/**
+ * preload：通过 contextBridge 暴露最小 API。
+ *
+ * 所有调用都返回 ApiResult（{ok,data} 或 {ok,error}），
+ * 渲染层用 shared/api.ts 的 unwrap 统一处理。
+ */
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
 import type {
   ApiResult,
   AppInfo,
   ArchiveCapabilities,
+  ArchiveEntry,
+  ArchiveListRequest,
   ArchiveTestRequest,
   CompressRequest,
   ExtractRequest,
@@ -31,6 +39,7 @@ const api = {
   archive: {
     extract: (request: ExtractRequest) => invoke<string>('archive:extract', request),
     compress: (request: CompressRequest) => invoke<string>('archive:compress', request),
+    list: (request: ArchiveListRequest) => invoke<ArchiveEntry[]>('archive:list', request),
     test: (request: ArchiveTestRequest) => invoke<string>('archive:test', request),
     capabilities: () => invoke<ArchiveCapabilities>('archive:capabilities'),
     cancel: (taskId: string) => invoke<boolean>('task:cancel', taskId)

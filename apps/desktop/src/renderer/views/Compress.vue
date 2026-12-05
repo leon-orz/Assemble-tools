@@ -1,6 +1,8 @@
 <script setup lang="ts">
 /**
  * 压缩页：来源（文件/文件夹）→ 输出 → 格式/密码 → 进度/取消。
+ *
+ * 注意：sources 是 Vue reactive array，传给 IPC 前必须展开成纯数组。
  */
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import type { ArchiveCreateFormat, TaskEvent } from '@assemble-tools/contracts'

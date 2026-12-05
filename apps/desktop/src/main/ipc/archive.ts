@@ -1,5 +1,11 @@
+/**
+ * 归档与任务 IPC。
+ *
+ * 所有 handler 都通过 result.handle 包装成 ApiResult，渲染层不需要解析 Error 文本。
+ */
 import type {
   ArchiveCapabilities,
+  ArchiveListRequest,
   CompressRequest,
   ExtractRequest,
   ArchiveTestRequest
@@ -9,7 +15,7 @@ import {
   getTask,
   listTasks
 } from '../tasks/manager'
-import { compressFiles, extractArchive, testArchive } from '../services/archive'
+import { compressFiles, extractArchive, listArchive, testArchive } from '../services/archive'
 import { handle } from './result'
 
 const CAPABILITIES: ArchiveCapabilities = {
@@ -38,6 +44,7 @@ const CAPABILITIES: ArchiveCapabilities = {
 export function registerArchiveIpc(): void {
   handle('archive:extract', (request) => extractArchive(request as ExtractRequest))
   handle('archive:compress', (request) => compressFiles(request as CompressRequest))
+  handle('archive:list', (request) => listArchive(request as ArchiveListRequest))
   handle('archive:test', (request) => testArchive(request as ArchiveTestRequest))
   handle('archive:capabilities', () => CAPABILITIES)
 

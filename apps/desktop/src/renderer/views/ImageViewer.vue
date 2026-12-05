@@ -70,7 +70,23 @@ function onImageLoad(): void {
 
 function onImageError(): void {
   loading.value = false
+  revokeObjectUrl()
+  imageUrl.value = ''
   error.value = '图片加载失败，可能是不支持的格式或文件已损坏'
+}
+
+/** 清空看图状态并释放 Blob URL（空文件夹/卸载时使用）。 */
+function clearViewer(): void {
+  openToken++
+  revokeObjectUrl()
+  currentFile.value = ''
+  imageUrl.value = ''
+  dirFiles.value = []
+  loading.value = false
+  error.value = ''
+  naturalWidth.value = 0
+  naturalHeight.value = 0
+  resetView()
 }
 
 function dirOf(file: string): string {
@@ -93,7 +109,9 @@ async function openFile(file: string): Promise<void> {
   try {
     const files = unwrap(await window.api.viewer.listDir(dirOf(file)))
     if (token === openToken) {
-      dirFiles.value = files.length > 0 ? files : [file]
+      const nextFiles = files.length > 0 ? files : [file]
+      if (!nextFiles.includes(file)) nextFiles.unshift(file)
+      dirFiles.value = nextFiles
     }
   } catch {
     if (token === openToken) dirFiles.value = [file]
@@ -135,11 +153,7 @@ async function pickFolder(): Promise<void> {
     if (!picked.data) return
     const files = unwrap(await window.api.viewer.listDir(picked.data))
     if (files.length > 0) await openFile(files[0])
-    else {
-      currentFile.value = ''
-      imageUrl.value = ''
-      dirFiles.value = []
-    }
+    else clearViewer()
   } catch (err) {
     error.value = errorMessage(err)
   }

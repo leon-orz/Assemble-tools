@@ -1,6 +1,8 @@
 <script setup lang="ts">
 /**
  * 解压页：选择压缩包 → 目标目录 → 密码 → 进度/取消。
+ *
+ * 任务事件只做 UI 展示；真实状态以 tasks.get 快照为准。
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'

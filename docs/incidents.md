@@ -13,3 +13,7 @@
 | I-07 | 7z 缺失时主进程崩溃/任务无终态 | `spawn` 没有 `error` 监听 | runner 监听 `error`，返回 `ARCHIVE_ENGINE_ERROR` | `find7zPath` 缺失分支 + 手工删除资源验证 |
 | I-08 | 压缩 UI 传来源时报 “An object could not be cloned” | Vue reactive array 直接过 IPC | 传 `[...sources.value]` 纯数组 | CDP 驱动压缩 UI 成功 |
 | I-09 | 类型错误直到运行时才发现 | 没有 `tsconfig`/`vue-tsc` | 加 `check` 脚本和 CI 入口 | `pnpm check` |
+| I-10 | `archive:list` 对 RAR/加密 7z 返回空数组 | `list` 也传了 `-bsp1`，列表输出被扫描进度替换 | list 使用单独的 `LIST_SWITCHES`，不带 `-bsp1` | CDP list RAR5/7z/加密 7z |
+| I-11 | 关闭应用时 7z 可能继续写目标文件 | `before-quit` 只清 sink，没有取消任务 | 退出前 `cancelAllTasks` 并最多等待 3s，再 `app.exit` | CDP `Browser.close` 压缩中退出，检查无 7z/无半截文件 |
+| I-12 | 打开空文件夹后旧图片 Blob URL 未释放 | 空文件夹分支直接清 `imageUrl`，没 `revokeObjectURL` | 统一走 `clearViewer()` | 手工/后续 E2E |
+| I-13 | 压缩取消/退出可能破坏已存在的目标压缩包 | 7z 直接写目标文件 | 先写同目录临时文件，成功后 rename；失败/取消清理临时 | CDP 取消/退出后目标 SHA-256 不变 |

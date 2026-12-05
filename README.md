@@ -26,6 +26,7 @@ pnpm dev
 pnpm check      # vue-tsc 类型检查
 pnpm test       # Vitest 单元测试
 pnpm build      # 编译主进程/preload/渲染层产物
+# 按需才打包；日常开发不需要
 pnpm package    # 生成免安装 ZIP（release/）
 ```
 
@@ -57,6 +58,7 @@ docs/                方案、P0 清单、事故记录
 
 - `docs/windows-toolbox-plan.md`：整体方案与路线图
 - `docs/p0-tasks.md`：P0 文件级任务与验收
+- `docs/p0-acceptance.md`：P0 验收记录与已知限制
 - `docs/incidents.md`：问题/回归记录
 
 ## 依赖说明

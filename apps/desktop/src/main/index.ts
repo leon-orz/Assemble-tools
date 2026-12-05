@@ -5,7 +5,7 @@ import { mkdirSync } from 'node:fs'
 import path from 'node:path'
 import { app, BrowserWindow } from 'electron'
 import { registerIpc } from './ipc'
-import { setTaskSink } from './tasks/manager'
+import { cancelAllTasks, hasActiveTasks, setTaskSink } from './tasks/manager'
 
 /** 便携模式：数据放 exe 同级 data/；不可写时回退 Electron 默认 userData。 */
 function configurePortableData(): void {
@@ -22,6 +22,7 @@ function configurePortableData(): void {
 
 const hasLock = app.requestSingleInstanceLock()
 let mainWindow: BrowserWindow | null = null
+let quitting = false
 
 function createMainWindow(): void {
   mainWindow = new BrowserWindow({
@@ -71,7 +72,23 @@ if (!hasLock) {
     app.quit()
   })
 
-  app.on('before-quit', () => {
-    setTaskSink(null)
+  app.on('before-quit', (event) => {
+    if (quitting) return
+    if (!hasActiveTasks()) {
+      setTaskSink(null)
+      return
+    }
+
+    // 有 7z 任务在跑时先取消并等待终态，避免留下子进程/半截文件。
+    event.preventDefault()
+    quitting = true
+    cancelAllTasks()
+    const deadline = Date.now() + 3000
+    const timer = setInterval(() => {
+      if (hasActiveTasks() && Date.now() < deadline) return
+      clearInterval(timer)
+      setTaskSink(null)
+      app.exit(0)
+    }, 100)
   })
 }

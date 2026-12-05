@@ -4,14 +4,14 @@
 > 分支：`feat/p0-stabilize`  
 > 代码：`b2f3ab8` + `f976c0e`  
 > 环境：Windows 11 x64（10.0.26200），Electron 33.4.11，7-Zip 26.06 完整版  
-> 结论：P0 功能链路可用；独立干净 VM 验收未做，作为唯一保留项。
+> 结论：P0 功能链路和代码验收已完成；独立干净 VM 验收未做，作为主要保留项。
 
 ## 1. 自动化检查
 
 | 命令 | 结果 |
 |---|---|
 | `pnpm check`（vue-tsc） | 通过 |
-| `pnpm test`（Vitest） | 16 个测试通过 |
+| `pnpm test`（Vitest） | 19 个测试通过 |
 | `pnpm build` | 通过 |
 | `pnpm package`（上一轮产物） | 通过；后续本地开发不再默认打包 |
 
@@ -25,10 +25,12 @@
 | TAR.GZ | ✅ | ✅ | 两段式，一次得到内容 |
 | ISO | ❌ | ✅ | 用 IMAPI2 生成 49 KB ISO，解出 `HELLO.TXT` / `SUB\NOTE.TXT` |
 | ZST | ❌ | ✅ | Node `zlib.zstdCompressSync` 生成，解出内容 |
-| RAR5 | ❌ | ✅ | 最小 RAR5 fixture（由 `pixel.png` 生成），解出 PNG，SHA-256 与原图一致 |
+| RAR5 | ❌ | ✅ | 最小 RAR5 fixture（由 `pixel.png` 生成），解出 PNG，SHA-256 与原图一致；`archive:list` 也能列出条目 |
 | RAR / RAR5 创建 | ❌ | — | 7-Zip 不支持创建 RAR；需要 WinRAR/RARLAB，未引入 |
 
 **RAR 说明**：测试用的 `.rar` 不是本应用创建的，也不是 WinRAR 创建的；是用一个最小 RAR5 fixture 生成脚本构造的未压缩归档。应用只承诺 RAR 解压，不承诺 RAR 创建。
+
+**目标文件保护**：压缩先写同目录临时文件，成功后再 `rename`；取消/失败/退出不会破坏已存在的目标压缩包。临时文件在失败时清理。
 
 ## 3. 关键场景
 
@@ -36,7 +38,10 @@
 |---|---|
 | 看图 SVG/PNG | ✅ Blob URL，非 `file:///`；适应/100%/缩放/旋转/翻页 |
 | 422 字符长路径解压 | ✅ 解出文件 |
-| 取消压缩（大文件） | ✅ 任务 `canceled`；新建目标文件被删除 |
+| 取消压缩（大文件） | ✅ 任务 `canceled`；新建目标文件被删除；已有目标文件 SHA-256 不变 |
+| 关闭应用时取消任务 | ✅ 压缩中通过 CDP `Browser.close` 退出；无残留 7z 进程；已有目标文件 SHA-256 不变 |
+| 输出目标保护 | ✅ 先写同目录临时文件，成功后 rename；目标在来源目录内会被拒绝 |
+| `archive:list` | ✅ 7z/ZIP/RAR5 条目解析；加密 7z 无密码/错密码返回明确错误 |
 | 压缩 UI 多文件/文件夹 | ✅ 进度/完成状态正确 |
 | 解压 UI（RAR） | ✅ 状态“解压完成”，进度 100% |
 | 无系统 7-Zip | ✅ 便携包使用 `resources/bin/7zip/7z.exe` |
@@ -46,8 +51,8 @@
 ## 4. 仍未做
 
 - 独立干净 Windows VM 的正式验收（无 Node、无 7-Zip、非管理员）。
-- `archive:list` 内容预览。
 - 只读目录/权限不足的专项回归（当前只验证了正常目录）。
+- `archive:list` 的 UI 预览（API 已完成；P1 再接界面）。
 - 图标、代码签名、安装包（不在 P0）。
 
 ## 5. 证据位置

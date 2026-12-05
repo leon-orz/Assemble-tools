@@ -9,7 +9,7 @@ import type {
   OverwriteMode
 } from '@assemble-tools/contracts'
 
-/** 拖拽/选择时可识别的归档扩展名。 */
+/** 拖拽/选择时可识别的归档扩展名（含分卷首卷 001）。 */
 const ARCHIVE_EXTENSIONS = new Set([
   '7z',
   'zip',
@@ -29,6 +29,7 @@ const ARCHIVE_EXTENSIONS = new Set([
   '001'
 ])
 
+/** 判断归档（含复合后缀和分卷首卷）。 */
 export function isArchiveFile(filePath: string): boolean {
   const format = archiveFormat(filePath)
   if (format !== 'unknown') return true
@@ -36,7 +37,7 @@ export function isArchiveFile(filePath: string): boolean {
   return ARCHIVE_EXTENSIONS.has(ext)
 }
 
-/** 复合扩展名优先于最后一个后缀。 */
+/** 识别归档格式；复合扩展名优先于最后一个后缀。 */
 export function archiveFormat(filePath: string): ArchiveFormat {
   const name = filePath.toLowerCase()
   if (name.endsWith('.tar.gz') || name.endsWith('.tgz')) return 'tar.gz'
@@ -73,6 +74,7 @@ export function archiveFormat(filePath: string): ArchiveFormat {
 }
 
 /** 是否为“外层压缩 + 内层 tar”的复合格式。 */
+/** 是否为“外层压缩 + 内层 tar”的复合格式。 */
 export function isCompoundTar(format: ArchiveFormat): boolean {
   return format === 'tar.gz' || format === 'tar.bz2' || format === 'tar.xz' || format === 'tar.zst'
 }
@@ -100,6 +102,7 @@ export function defaultDestDir(archivePath: string): string {
   return suffix && lower.endsWith(suffix) ? archivePath.slice(0, -suffix.length) : `${archivePath}.out`
 }
 
+/** 创建格式对应的扩展名（用于 UI 默认输出路径）。 */
 export function createFormatForExtension(format: ArchiveCreateFormat): string {
   switch (format) {
     case '7z':
@@ -113,6 +116,7 @@ export function createFormatForExtension(format: ArchiveCreateFormat): string {
   }
 }
 
+/** 覆盖策略对应的 7z 开关：skip=-aos / overwrite=-aoa / rename=-aot。 */
 export function overwriteSwitch(mode: OverwriteMode | undefined): string {
   switch (mode) {
     case 'overwrite':

@@ -5,6 +5,8 @@ import type {
   ApiResult,
   AppInfo,
   ArchiveCapabilities,
+  ArchiveEntry,
+  ArchiveListRequest,
   ArchiveTestRequest,
   CompressRequest,
   ExtractRequest,
@@ -28,6 +30,7 @@ declare global {
       archive: {
         extract: (request: ExtractRequest) => Promise<ApiResult<string>>
         compress: (request: CompressRequest) => Promise<ApiResult<string>>
+        list: (request: ArchiveListRequest) => Promise<ApiResult<ArchiveEntry[]>>
         test: (request: ArchiveTestRequest) => Promise<ApiResult<string>>
         capabilities: () => Promise<ApiResult<ArchiveCapabilities>>
         cancel: (taskId: string) => Promise<ApiResult<boolean>>

@@ -65,6 +65,7 @@ export function setTaskSink(next: TaskSink | null): void {
   sink = next
 }
 
+/** 创建任务；cancel 回调由任务执行器提供（例如 kill 7z 进程树）。 */
 export function createTask(
   kind: TaskKind,
   title: string,
@@ -90,6 +91,7 @@ export function createTask(
   return id
 }
 
+/** 更新运行中的任务；终态任务不再接受更新。 */
 export function updateTask(taskId: string, patch: TaskPatch): void {
   const task = tasks.get(taskId)
   if (!task || task.terminal) return
@@ -105,6 +107,7 @@ export function updateTask(taskId: string, patch: TaskPatch): void {
   emit(snapshot(task))
 }
 
+/** 结束任务并广播；done 强制 100%，error/canceled 保留最后进度。 */
 export function finishTask(
   taskId: string,
   status: Exclude<TaskStatus, 'queued' | 'running' | 'canceling'>,
@@ -128,6 +131,7 @@ export function finishTask(
   pruneFinished()
 }
 
+/** 请求取消；先广播 canceling，再调用执行器的 cancel 回调。 */
 export function cancelTask(taskId: string): void {
   const task = tasks.get(taskId)
   if (!task || task.terminal) return
@@ -147,11 +151,28 @@ export function cancelTask(taskId: string): void {
   }
 }
 
+/** 读取任务快照（供渲染层补取错过的事件）。 */
 export function getTask(taskId: string): TaskEvent | undefined {
   const task = tasks.get(taskId)
   return task ? snapshot(task) : undefined
 }
 
+/** 是否还有未结束任务（用于退出前等待）。 */
+export function hasActiveTasks(): boolean {
+  for (const task of tasks.values()) {
+    if (!task.terminal) return true
+  }
+  return false
+}
+
+/** 取消所有未结束任务；用于应用退出。 */
+export function cancelAllTasks(): void {
+  for (const task of tasks.values()) {
+    if (!task.terminal) cancelTask(task.event.taskId)
+  }
+}
+
+/** 任务列表，最新创建在前；用于调试/刷新。 */
 export function listTasks(): TaskEvent[] {
   return [...tasks.values()]
     .sort(
