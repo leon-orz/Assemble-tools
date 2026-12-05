@@ -60,6 +60,7 @@ docs/                方案、P0 清单、事故记录
 - `docs/p0-tasks.md`：P0 文件级任务与验收
 - `docs/p0-acceptance.md`：P0 验收记录与已知限制
 - `docs/incidents.md`：问题/回归记录
+- `docs/project-status.md`：项目现状总览（进度、验证、限制与下一步）
 
 ## 依赖说明
 
