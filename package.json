@@ -1,6 +1,7 @@
 {
   "name": "assemble-tools-root",
   "private": true,
+  "license": "GPL-3.0-only",
   "packageManager": "pnpm@12.4.1",
   "engines": {
     "node": ">=24"
@@ -8,6 +9,10 @@
   "scripts": {
     "dev": "pnpm -F @assemble-tools/desktop dev",
     "build": "pnpm -F @assemble-tools/desktop build",
-    "start": "pnpm -F @assemble-tools/desktop start"
+    "start": "pnpm -F @assemble-tools/desktop start",
+    "check": "pnpm -F @assemble-tools/desktop check",
+    "test": "pnpm -F @assemble-tools/desktop test",
+    "package": "pnpm -F @assemble-tools/desktop package",
+    "build:7zip": "node scripts/fetch-7zip.mjs"
   }
 }

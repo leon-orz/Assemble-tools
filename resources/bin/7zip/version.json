@@ -1,0 +1,14 @@
+{
+  "name": "7-Zip",
+  "version": "26.06",
+  "variant": "Windows x64 full",
+  "source": "https://sourceforge.net/projects/sevenzip/files/7-Zip/26.06/7z2606-x64.exe/download",
+  "installer": "7z2606-x64.exe",
+  "installerSha256": "9B697F65ECC2D9B0152F5EE96D72DDE522A7827690349D9307935DACF40F42EC",
+  "files": {
+    "7z.dll": "500DB9EB17F3C21B729BA41DD02ECFE1823DA05028C7E4BA129084CC74CC364E",
+    "7z.exe": "DC0493429FE28136FCB177A0E77C9875CBB3B0BFF5F2F8EEBA4DF302E98CEF76",
+    "License.txt": "519AC0A4BDED9C18EA02E0AFB71F663D8C47373BD9FACD3AC96A79F51D77765D"
+  },
+  "license": "LGPL-2.1+ with unRAR restriction; see License.txt"
+}

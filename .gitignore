@@ -2,9 +2,12 @@
 node_modules/
 
 # 构建产物
-desktop/out/
-desktop/dist/
-desktop/release/
+apps/desktop/out/
+release/
+dist/
+
+# 便携运行数据（exe 同级）
+data/
 
 # 日志
 *.log

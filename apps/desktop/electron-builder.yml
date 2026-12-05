@@ -1,0 +1,33 @@
+appId: com.assemble.tools
+productName: AssembleTools
+copyright: Assemble-tools
+
+directories:
+  output: ../../release
+
+files:
+  - out/**/*
+  - package.json
+
+extraResources:
+  - from: ../../resources
+    to: resources
+    filter:
+      - "**/*"
+  - from: ../../LICENSE
+    to: LICENSE
+
+asar: true
+compression: normal
+npmRebuild: false
+# 使用已安装的 Electron，避免 electron-builder 再从 GitHub 下载。
+electronDist: node_modules/electron/dist
+
+win:
+  target:
+    - target: zip
+      arch:
+        - x64
+  requestedExecutionLevel: asInvoker
+  artifactName: AssembleTools-${version}-win-${arch}.${ext}
+  # 图标后续再补；P0 先使用 Electron 默认图标。
