@@ -61,6 +61,7 @@ docs/                方案、P0 清单、事故记录
 - `docs/p0-acceptance.md`：P0 验收记录与已知限制
 - `docs/incidents.md`：问题/回归记录
 - `docs/project-status.md`：项目现状总览（进度、验证、限制与下一步）
+- `docs/research/`：与本项目无关的 DSH 插件研究存档（如上下文压缩方案草案）
 
 ## 依赖说明
 

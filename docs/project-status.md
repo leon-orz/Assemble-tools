@@ -1,7 +1,7 @@
 # Assemble-tools 项目现状
 
 > 梳理日期：2026-12-06
-> 当前分支：`feat/p0-stabilize`（HEAD `64e20d0`）
+> 当前分支：`feat/p0-stabilize`（2026-12-06 文档提交后与 `master` 同步）
 > 当前版本：`0.1.0`
 > 阶段结论：P0（修链路 + 便携包）已按“个人本机使用”范围完成；P1 尚未开始。
 
@@ -86,10 +86,10 @@ Assemble-tools/
 
 | 分支 | HEAD | 上游 | 状态 |
 |---|---|---|---|
-| `feat/p0-stabilize` | `64e20d0` docs: scope P0 to personal local use | `origin/feat/p0-stabilize` | ✅ 已推送，0/0 |
-| `master` | `165f024` feat: 迁移 Electron+Vue3 工具箱到本仓库 | `origin/master` | ✅ 已推送，但**不含 P0 提交** |
+| `feat/p0-stabilize` | P0 末次提交 `64e20d0` + 2026-12-06 文档提交 | `origin/feat/p0-stabilize` | ✅ 已推送，0/0 |
+| `master` | 与 `feat/p0-stabilize` 同步（2026-12-06 快进） | `origin/master` | ✅ 已推送 |
 
-`feat/p0-stabilize` 在 `master` 基础上多 6 个提交（2026-12-05）：
+`feat/p0-stabilize` 在迁移基线上多 6 个 P0 提交（2026-12-05），之后是 2026-12-06 的文档提交（项目现状 + 研究文档归档）：
 
 - `b2f3ab8` feat: stabilize P0 viewer, archive, compress and portable packaging
 - `f976c0e` docs: record P0 ISO/ZST/long-path validation
@@ -100,9 +100,9 @@ Assemble-tools/
 
 已用 `git ls-remote` 实际核对远端：两个分支的远端 HEAD 与本地一致。工作区无已修改/已暂存文件，无 stash。
 
-**未纳入版本库的文件**：`docs/context-compression-plugin-design.md`（约 15 KB，另一次 DSH 上下文压缩插件研究的设计草案，与本仓库主题无关，目前保持 untracked，等待决定归属）。
+**研究文档归档**：`docs/research/dsh-context-compression-plugin.md`（DSH 上下文压缩/记忆插件的研究草稿，与本仓库主题无关；已入库并推送，后续可迁往独立仓库）。
 
-**待决策**：`master` 落后于 `feat/p0-stabilize`，尚未合并；如果希望主分支包含 P0，需要合并后再推送。
+**同步状态**：`master` 已于 2026-12-06 快进到与 `feat/p0-stabilize` 相同的提交并推送；工作区干净，无未跟踪文件。
 
 ---
 
@@ -196,8 +196,8 @@ P0 阶段还做过 CDP 驱动的端到端验证（dev / packaged / portable 三�
 | 缩略图 / EXIF / 大图保护 | 未做 | 当前整文件读入内存，无上限、无代理图 |
 | 系统工具（清理/卸载/磁盘/监控） | 未开始 | 只有设计文档；没有 Rust 引擎或 `crates/` 目录 |
 | 图标、代码签名、安装包 | 未做 | ZIP 内为 Electron 默认图标；未签名，SmartScreen 会提示 |
-| `master` 合并 P0 | 未做 | 主分支仍停在迁移提交 |
-| 未跟踪的设计文档 | 待定 | `docs/context-compression-plugin-design.md` 与本项目无关 |
+| `master` 与 `feat/p0-stabilize` 同步 | ✅ 已完成 | 2026-12-06 快进推送，主分支已包含 P0 与文档提交 |
+| 研究文档归档 | ✅ 已入库 | `docs/research/dsh-context-compression-plugin.md`，与本项目无关 |
 | `release/win-unpacked` 内的 `data/` | 构建残留 | 曾在解包目录运行过应用，重打包前建议清理，避免数据被带入新 ZIP |
 | CI / 自动化验收 | 无 | 仅本地手动执行命令 |
 
@@ -232,7 +232,7 @@ P0 阶段还做过 CDP 驱动的端到端验证（dev / packaged / portable 三�
 2. **进入 P1**：先接 `archive:list` 的 UI 预览；再按“缩略图 → 大图代理/内存上限 → EXIF 方向 → 裁剪/尺寸/格式转换 → 批量”的顺序实现，引入 `sharp` 时在干净环境验证原生模块打包。
 3. **补工程门禁**：加一个最小 CI（`pnpm check`、`pnpm test`、`pnpm build`），避免回归只靠本地手跑。
 4. **分发前准备**（若将来对外）：图标、代码签名、干净 Win11 VM + 非管理员验收、`THIRD_PARTY_NOTICES`。
-5. **清理工作区**：清理 `release/win-unpacked/data/`，并决定 `docs/context-compression-plugin-design.md` 的去留。
+5. **清理工作区**：清理 `release/win-unpacked/data/`；研究文档已归档到 `docs/research/`，若以后建立独立 DSH 仓库可整体迁出。
 
 ---
 
@@ -245,6 +245,7 @@ P0 阶段还做过 CDP 驱动的端到端验证（dev / packaged / portable 三�
 | `docs/p0-acceptance.md` | P0 实测记录、格式矩阵、已知限制 |
 | `docs/incidents.md` | 事故/回归记录（I-01 ~ I-14） |
 | `docs/project-status.md` | 本文档：截至 2026-12-06 的项目现状 |
+| `docs/research/dsh-context-compression-plugin.md` | 与本项目无关的 DSH 插件研究草稿（归档） |
 
 常用命令（仓库根目录）：
 
