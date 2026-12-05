@@ -19,11 +19,11 @@
 - 便携 ZIP：`release/AssembleTools-0.1.0-win-x64.zip` 解压后可运行；数据目录 `data/user-data`。
 - `pnpm check`、`pnpm test`（19 个测试）、`pnpm build`、`pnpm package` 通过；dev/packaged/portable 三种形态做了 CDP E2E。
 
-待补：
+待补（仅 P1/分发前）：
 
-- 独立干净 Windows VM（无 Node/7-Zip、非管理员）的正式验收记录。
 - `archive:list` 的 UI 预览（API 已完成）。
-- 图标、代码签名、安装包（不在 P0 必做）。
+- 图标、代码签名、安装包（当前个人本机使用不要求）。
+- 独立干净 VM / 非管理员验收：当前个人本机范围不要求；以后对外分发再补。
 
 > 详细证据见 `docs/p0-acceptance.md`。RAR 只支持解压，不支持创建；测试 RAR5 是最小 fixture，不是本应用生成的。
 

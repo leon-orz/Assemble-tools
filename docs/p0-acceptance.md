@@ -48,13 +48,13 @@
 | 无系统 7-Zip | ✅ 便携包使用 `resources/bin/7zip/7z.exe` |
 | 只读目录解压 | ✅ ACL 拒绝写；任务 `error`，错误码 `ARCHIVE_DEST_UNAVAILABLE`，无崩溃/无文件 |
 | 管理员权限 | ⚠️ 本机测试 shell 本身是管理员；应用 manifest 为 `asInvoker`，未主动请求 UAC，但未在非管理员 VM 做正式验证 |
-| 独立干净 Windows VM | ❌ 未做（本机无 Windows Sandbox/可用 VM） |
+| 独立干净 Windows VM | ➖ 不适用：当前范围仅本机个人使用，不分发 |
 
 ## 4. 仍未做
 
-- 独立干净 Windows VM 的正式验收（无 Node、无 7-Zip、非管理员）。
 - `archive:list` 的 UI 预览（API 已完成；P1 再接界面）。
-- 图标、代码签名、安装包（不在 P0）。
+- 图标、代码签名、安装包（不在 P0；且当前不分发）。
+- 独立干净 VM / 非管理员验收：当前个人本机范围不要求；以后对外分发再补。
 
 ## 5. 证据位置
 
